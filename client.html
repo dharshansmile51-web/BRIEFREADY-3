@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B0B0D">
+
+    <title>Client Workspace | BriefReady</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <script src="cloud.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="brand">
+            BRIEF<span>READY.</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="sidebar-link active">
+                <span>⌂</span> Overview
+            </a>
+
+            <a href="#createProject" class="sidebar-link">
+                <span>＋</span> Create project
+            </a>
+
+            <a href="#myProjects" class="sidebar-link">
+                <span>▤</span> My projects
+            </a>
+
+            <a href="#discover" class="sidebar-link">
+                <span>⌕</span> Find freelancers
+            </a>
+
+            <a href="#profile" class="sidebar-link">
+                <span>◉</span> My profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-label">SUPPORT</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#help" class="sidebar-link">
+                <span>?</span> Help centre
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <div class="divider"></div>
+
+            <button
+                type="button"
+                class="sidebar-link"
+                data-logout
+                style="width:100%;border:0;background:transparent;text-align:left">
+
+                <span>↗</span> Log out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+        <!-- TOP BAR -->
+
+        <header class="dashboard-topbar" id="overview">
+
+            <div>
+
+                <span class="eyebrow">CLIENT WORKSPACE</span>
+
+                <h1 class="dashboard-title" id="clientGreeting">
+                    Welcome back.
+                </h1>
+
+                <p class="text-small">
+                    Your projects deserve a clearer beginning.
+                </p>
+
+            </div>
+
+            <div class="dashboard-actions">
+
+                <select
+                    id="clientLanguage"
+                    aria-label="Select language"
+                    style="width:125px">
+
+                    <option value="English">English</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Hindi">Hindi</option>
+
+                </select>
+
+                <div class="avatar" id="clientAvatar">C</div>
+
+            </div>
+
+        </header>
+
+
+        <!-- OVERVIEW CARDS -->
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+                    <span class="eyebrow">YOUR OVERVIEW</span>
+                    <h2>Workspace summary</h2>
+                </div>
+
+                <span class="section-number">01 / OVERVIEW</span>
+
+            </div>
+
+
+            <div class="card-grid">
+
+                <article class="card card-accent">
+
+                    <span class="card-title">Total projects</span>
+
+                    <div class="card-value" id="clientProjectCount">
+                        0
+                    </div>
+
+                    <p class="card-description">
+                        Projects in your workspace
+                    </p>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span class="card-title">Draft projects</span>
+
+                    <div class="card-value" id="clientDraftCount">
+                        0
+                    </div>
+
+                    <p class="card-description">
+                        Projects saved as drafts
+                    </p>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span class="card-title">Workspace status</span>
+
+                    <div class="card-value" style="font-size:1.35rem">
+                        Active
+                    </div>
+
+                    <p class="card-description">
+                        Your account is ready
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- CREATE PROJECT -->
+
+        <section class="dashboard-section" id="createProject">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+                    <span class="eyebrow">START SOMETHING NEW</span>
+                    <h2>Create a project</h2>
+                </div>
+
+                <span class="section-number">02 / PROJECT SETUP</span>
+
+            </div>
+
+
+            <div class="panel">
+
+                <p class="text-small">
+                    Describe what you need. Clear requirements
+                    help freelancers understand your expectations.
+                </p>
+
+
+                <form id="projectForm">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="projectTitle">
+                                Project title
+                            </label>
+
+                            <input
+                                type="text"
+                                id="projectTitle"
+                                placeholder="e.g. Business website redesign"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="projectCategory">
+                                Project category
+                            </label>
+
+                            <select id="projectCategory" required>
+
+                                <option value="Web Development">
+                                    Web Development
+                                </option>
+
+                                <option value="Web Design">
+                                    Web Design
+                                </option>
+
+                                <option value="Graphic Design">
+                                    Graphic Design
+                                </option>
+
+                                <option value="Content Writing">
+                                    Content Writing
+                                </option>
+
+                                <option value="Video Editing">
+                                    Video Editing
+                                </option>
+
+                                <option value="Digital Marketing">
+                                    Digital Marketing
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <div class="form-group full-width">
+
+                            <label for="projectDescription">
+                                Project requirements
+                            </label>
+
+                            <textarea
+                                id="projectDescription"
+                                rows="6"
+                                placeholder="Describe the project, expected deliverables, features and other requirements..."
+                                required>
+                            </textarea>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="projectDeadline">
+                                Expected deadline
+                            </label>
+
+                            <input
+                                type="date"
+                                id="projectDeadline">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="projectStatus">
+                                Project visibility
+                            </label>
+
+                            <select id="projectStatus">
+
+                                <option value="Draft">
+                                    Save as draft
+                                </option>
+
+                                <option value="Published">
+                                    Ready for freelancers
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions">
+
+                        <button
+                            type="submit"
+                            class="button button-primary">
+
+                            Save project ↗
+
+                        </button>
+
+                        <button
+                            type="reset"
+                            class="button button-ghost">
+
+                            Clear form
+
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="projectMessage"
+                        class="form-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                </form>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROJECT LIST -->
+
+        <section class="dashboard-section" id="myProjects">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+                    <span class="eyebrow">PROJECT MANAGEMENT</span>
+                    <h2>My projects</h2>
+                </div>
+
+                <span class="section-number">03 / TRACKING</span>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div id="clientProjects">
+
+                    <div class="empty-state">
+                        Your projects will appear here.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- FREELANCER DISCOVERY -->
+
+        <section class="dashboard-section" id="discover">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+                    <span class="eyebrow">FIND YOUR COLLABORATOR</span>
+                    <h2>Discover freelancers</h2>
+                </div>
+
+                <span class="section-number">04 / DISCOVERY</span>
+
+            </div>
+
+
+            <div class="panel">
+
+                <p>
+                    Find professionals based on the service
+                    your project requires.
+                </p>
+
+
+                <div class="search-row mt-20">
+
+                    <input
+                        type="search"
+                        id="freelancerSearch"
+                        placeholder="Search by name or service...">
+
+                    <button
+                        type="button"
+                        id="freelancerSearchButton"
+                        class="button button-primary">
+
+                        Search
+
+                    </button>
+
+                </div>
+
+
+                <div class="filter-row">
+
+                    <select id="freelancerCategory" style="flex:1">
+
+                        <option value="all">All categories</option>
+                        <option value="Web Development">Web Development</option>
+                        <option value="Web Design">Web Design</option>
+                        <option value="Graphic Design">Graphic Design</option>
+                        <option value="Content Writing">Content Writing</option>
+                        <option value="Video Editing">Video Editing</option>
+                        <option value="Digital Marketing">Digital Marketing</option>
+
+                    </select>
+
+
+                    <select id="freelancerLanguage" style="flex:1">
+
+                        <option value="all">All languages</option>
+                        <option value="English">English</option>
+                        <option value="Tamil">Tamil</option>
+                        <option value="Hindi">Hindi</option>
+
+                    </select>
+
+
+                    <select id="freelancerSort" style="flex:1">
+
+                        <option value="name">Sort by name</option>
+                        <option value="service">Sort by service</option>
+
+                    </select>
+
+                </div>
+
+
+                <div id="freelancerResults" class="mt-20">
+
+                    <div class="empty-state">
+                        Freelancer discovery will display registered
+                        freelancer profiles after the backend is connected.
+                    </div>
+
+                </div>
+
+                <p class="text-small mt-20">
+                    Ratings and availability will only be shown
+                    when verified platform data is available.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- PROFILE -->
+
+        <section class="dashboard-section" id="profile">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+                    <span class="eyebrow">YOUR ACCOUNT</span>
+                    <h2>Profile and preferences</h2>
+                </div>
+
+                <span class="section-number">05 / PROFILE</span>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="stack">
+
+                    <div>
+                        <span class="card-title">Account type</span>
+                        <h3>Client</h3>
+                    </div>
+
+                    <div class="divider"></div>
+
+                    <div>
+                        <span class="card-title">Name</span>
+                        <h3 id="clientProfileName">Client</h3>
+                    </div>
+
+                    <div>
+                        <span class="card-title">Email address</span>
+                        <p id="clientProfileEmail">Not available</p>
+                    </div>
+
+                    <div>
+                        <span class="card-title">Preferred language</span>
+                        <p id="clientProfileLanguage">English</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- HELP -->
+
+        <section class="dashboard-section" id="help">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+                    <span class="eyebrow">WE ARE HERE TO HELP</span>
+                    <h2>Help centre</h2>
+                </div>
+
+                <span class="section-number">06 / SUPPORT</span>
+
+            </div>
+
+
+            <div class="card-grid">
+
+                <article class="card">
+
+                    <h3>Creating a project</h3>
+
+                    <p class="text-small mt-20">
+                        Add a clear title, select a category
+                        and explain your project requirements.
+                    </p>
+
+                </article>
+
+
+                <article class="card">
+
+                    <h3>Project visibility</h3>
+
+                    <p class="text-small mt-20">
+                        Draft projects remain saved in your
+                        workspace. Published projects are
+                        intended for freelancer discovery.
+                    </p>
+
+                </article>
+
+
+                <article class="card">
+
+                    <h3>Better communication</h3>
+
+                    <p class="text-small mt-20">
+                        Explain your expectations and clarify
+                        important decisions before work begins.
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <footer class="site-footer">
+
+            <a href="index.html" class="brand">
+                BRIEF<span>READY.</span>
+            </a>
+
+            <p>Clarity before creation.</p>
+
+            <span>© 2026 BriefReady</span>
+
+        </footer>
+
+    </main>
+
+</div>
+
+</body>
+</html>

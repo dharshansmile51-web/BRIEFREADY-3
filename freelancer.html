@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0B0B0D">
+
+    <title>Freelancer Workspace | BriefReady</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+    <script src="cloud.js" defer></script>
+</head>
+
+<body>
+
+<div class="dashboard-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="brand">
+            BRIEF<span>READY.</span>
+        </a>
+
+        <div class="sidebar-label">WORKSPACE</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#overview" class="sidebar-link active">
+                <span>⌂</span> Overview
+            </a>
+
+            <a href="#analyzer" class="sidebar-link">
+                <span>⌘</span> Brief analyzer
+            </a>
+
+            <a href="#analysisHistory" class="sidebar-link">
+                <span>▤</span> Analysis history
+            </a>
+
+            <a href="#tasks" class="sidebar-link">
+                <span>◷</span> Task manager
+            </a>
+
+            <a href="#profile" class="sidebar-link">
+                <span>◉</span> My profile
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-label">SUPPORT</div>
+
+        <nav class="sidebar-nav">
+
+            <a href="#help" class="sidebar-link">
+                <span>?</span> Help centre
+            </a>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="divider"></div>
+
+            <button
+                type="button"
+                class="sidebar-link"
+                data-logout
+                style="width:100%;border:0;background:transparent;text-align:left">
+
+                <span>↗</span> Log out
+
+            </button>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="dashboard-main">
+
+
+        <!-- TOP BAR -->
+
+        <header class="dashboard-topbar" id="overview">
+
+            <div>
+
+                <span class="eyebrow">FREELANCER WORKSPACE</span>
+
+                <h1 class="dashboard-title" id="freelancerGreeting">
+                    Welcome back.
+                </h1>
+
+                <p class="text-small">
+                    Understand the brief. Identify the gaps.
+                    Start with clarity.
+                </p>
+
+            </div>
+
+
+            <div class="dashboard-actions">
+
+                <select
+                    id="freelancerLanguage"
+                    aria-label="Select language"
+                    style="width:125px">
+
+                    <option value="English">English</option>
+                    <option value="Tamil">Tamil</option>
+                    <option value="Hindi">Hindi</option>
+
+                </select>
+
+                <div class="avatar" id="freelancerAvatar">F</div>
+
+            </div>
+
+        </header>
+
+
+
+        <!-- OVERVIEW -->
+
+        <section class="dashboard-section">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+
+                    <span class="eyebrow">YOUR WORKSPACE</span>
+
+                    <h2>Performance overview</h2>
+
+                </div>
+
+                <span class="section-number">01 / OVERVIEW</span>
+
+            </div>
+
+
+            <div class="card-grid">
+
+                <article class="card card-accent">
+
+                    <span class="card-title">
+                        Total analyses
+                    </span>
+
+                    <div class="card-value" id="analysisCount">
+                        0
+                    </div>
+
+                    <p class="card-description">
+                        Briefs reviewed
+                    </p>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span class="card-title">
+                        Active tasks
+                    </span>
+
+                    <div class="card-value" id="activeTaskCount">
+                        0
+                    </div>
+
+                    <p class="card-description">
+                        Tasks in your workspace
+                    </p>
+
+                </article>
+
+
+                <article class="card">
+
+                    <span class="card-title">
+                        Completed tasks
+                    </span>
+
+                    <div class="card-value" id="completedTaskCount">
+                        0
+                    </div>
+
+                    <p class="card-description">
+                        Tasks marked complete
+                    </p>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- REQUIREMENT ANALYZER -->
+
+        <section class="dashboard-section" id="analyzer">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        THE BRIEFREADY EXPERIENCE
+                    </span>
+
+                    <h2>Requirement analyzer</h2>
+
+                </div>
+
+                <span class="section-number">02 / ANALYSIS</span>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="analysis-intro">
+
+                    <div>
+
+                        <h3>
+                            Start with the original client message.
+                        </h3>
+
+                        <p class="text-small mt-20">
+                            Paste the project request exactly as
+                            you received it. BriefReady will help
+                            organise the information and identify
+                            what still needs clarification.
+                        </p>
+
+                    </div>
+
+                    <div class="analysis-symbol">
+                        BR.
+                    </div>
+
+                </div>
+
+
+                <form id="analysisForm">
+
+                    <div class="form-group mt-20">
+
+                        <label for="clientMessage">
+                            Original client message
+                        </label>
+
+                        <textarea
+                            id="clientMessage"
+                            rows="9"
+                            placeholder="Paste the client's original email, chat or project description here..."
+                            required>
+                        </textarea>
+
+                        <p class="text-small mt-20">
+                            Keep the original wording intact.
+                            The analysis should not turn guesses
+                            into confirmed requirements.
+                        </p>
+
+                    </div>
+
+
+                    <div class="form-grid mt-20">
+
+                        <div class="form-group">
+
+                            <label for="analysisProjectTitle">
+                                Project name (optional)
+                            </label>
+
+                            <input
+                                type="text"
+                                id="analysisProjectTitle"
+                                placeholder="e.g. Website redesign">
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="analysisCategory">
+                                Project category
+                            </label>
+
+                            <select id="analysisCategory">
+
+                                <option value="General">
+                                    General
+                                </option>
+
+                                <option value="Web Development">
+                                    Web Development
+                                </option>
+
+                                <option value="Web Design">
+                                    Web Design
+                                </option>
+
+                                <option value="Graphic Design">
+                                    Graphic Design
+                                </option>
+
+                                <option value="Content Writing">
+                                    Content Writing
+                                </option>
+
+                                <option value="Video Editing">
+                                    Video Editing
+                                </option>
+
+                                <option value="Digital Marketing">
+                                    Digital Marketing
+                                </option>
+
+                                <option value="Other">
+                                    Other
+                                </option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions mt-20">
+
+                        <button
+                            type="submit"
+                            class="button button-primary"
+                            id="analyzeButton">
+
+                            Analyse requirements ↗
+
+                        </button>
+
+                        <button
+                            type="reset"
+                            class="button button-ghost">
+
+                            Clear message
+
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="analysisMessage"
+                        class="form-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                </form>
+
+            </div>
+
+
+
+            <!-- ANALYSIS RESULTS -->
+
+            <div id="analysisResults" class="mt-20 hidden">
+
+                <div class="dashboard-section-heading">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            YOUR ANALYSIS
+                        </span>
+
+                        <h2>Brief breakdown</h2>
+
+                    </div>
+
+                    <span class="section-number">
+                        ANALYSIS OUTPUT
+                    </span>
+
+                </div>
+
+
+                <!-- ORIGINAL MESSAGE -->
+
+                <div class="panel">
+
+                    <h3>Original client message</h3>
+
+                    <div
+                        id="originalMessageOutput"
+                        class="original-message mt-20">
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRMED REQUIREMENTS -->
+
+                <div class="panel mt-20">
+
+                    <div class="result-heading">
+
+                        <div>
+                            <span class="eyebrow">
+                                WHAT IS CLEAR
+                            </span>
+
+                            <h3>Confirmed requirements</h3>
+                        </div>
+
+                        <span class="result-marker">01</span>
+
+                    </div>
+
+                    <div
+                        id="confirmedRequirements"
+                        class="result-content">
+                    </div>
+
+                </div>
+
+
+                <!-- IMPORTANT HIGHLIGHTS -->
+
+                <div class="panel mt-20">
+
+                    <div class="result-heading">
+
+                        <div>
+                            <span class="eyebrow">
+                                IMPORTANT DETAILS
+                            </span>
+
+                            <h3>Key highlights</h3>
+                        </div>
+
+                        <span class="result-marker">02</span>
+
+                    </div>
+
+                    <div
+                        id="importantHighlights"
+                        class="result-content">
+                    </div>
+
+                </div>
+
+
+                <!-- MISSING INFORMATION -->
+
+                <div class="panel mt-20">
+
+                    <div class="result-heading">
+
+                        <div>
+                            <span class="eyebrow">
+                                WHAT NEEDS CLARIFICATION
+                            </span>
+
+                            <h3>Missing information</h3>
+                        </div>
+
+                        <span class="result-marker">03</span>
+
+                    </div>
+
+                    <div
+                        id="missingInformation"
+                        class="result-content">
+                    </div>
+
+                </div>
+
+
+                <!-- CLIENT QUESTIONS -->
+
+                <div class="panel mt-20">
+
+                    <div class="result-heading">
+
+                        <div>
+                            <span class="eyebrow">
+                                NEXT CONVERSATION
+                            </span>
+
+                            <h3>Questions for the client</h3>
+                        </div>
+
+                        <span class="result-marker">04</span>
+
+                    </div>
+
+                    <div
+                        id="clientQuestions"
+                        class="result-content">
+                    </div>
+
+                </div>
+
+
+                <!-- DELIVERABLES -->
+
+                <div class="panel mt-20">
+
+                    <div class="result-heading">
+
+                        <div>
+                            <span class="eyebrow">
+                                PROJECT STRUCTURE
+                            </span>
+
+                            <h3>Deliverables checklist</h3>
+                        </div>
+
+                        <span class="result-marker">05</span>
+
+                    </div>
+
+                    <div
+                        id="deliverablesChecklist"
+                        class="result-content">
+                    </div>
+
+                </div>
+
+
+                <div class="form-actions mt-20">
+
+                    <button
+                        type="button"
+                        class="button button-primary"
+                        id="copyAnalysis">
+
+                        Copy analysis
+
+                    </button>
+
+                    <button
+                        type="button"
+                        class="button button-ghost"
+                        id="createTasksFromAnalysis">
+
+                        Create tasks
+
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- ANALYSIS HISTORY -->
+
+        <section class="dashboard-section" id="analysisHistory">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        YOUR PREVIOUS WORK
+                    </span>
+
+                    <h2>Analysis history</h2>
+
+                </div>
+
+                <span class="section-number">03 / HISTORY</span>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div id="analysisHistoryList">
+
+                    <div class="empty-state">
+                        Your saved analyses will appear here.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- TASK MANAGER -->
+
+        <section class="dashboard-section" id="tasks">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        STAY ORGANised
+                    </span>
+
+                    <h2>Task manager</h2>
+
+                </div>
+
+                <span class="section-number">04 / PLANNING</span>
+
+            </div>
+
+
+            <div class="panel">
+
+                <h3>Create a task</h3>
+
+                <p class="text-small mt-20">
+                    Turn project requirements into manageable
+                    actions and organise them by deadline.
+                </p>
+
+
+                <form id="taskForm" class="mt-20">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+
+                            <label for="taskTitle">
+                                Task name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="taskTitle"
+                                placeholder="e.g. Prepare homepage design"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="taskDeadline">
+                                Deadline
+                            </label>
+
+                            <input
+                                type="date"
+                                id="taskDeadline"
+                                required>
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="taskPriority">
+                                Priority
+                            </label>
+
+                            <select id="taskPriority">
+
+                                <option value="Normal">Normal</option>
+                                <option value="High">High</option>
+                                <option value="Urgent">Urgent</option>
+
+                            </select>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-actions mt-20">
+
+                        <button
+                            type="submit"
+                            class="button button-primary">
+
+                            Add task +
+
+                        </button>
+
+                    </div>
+
+
+                    <p
+                        id="taskMessage"
+                        class="form-message"
+                        role="status"
+                        aria-live="polite">
+                    </p>
+
+                </form>
+
+            </div>
+
+
+            <div class="panel mt-20">
+
+                <div class="result-heading">
+
+                    <div>
+                        <span class="eyebrow">
+                            YOUR SCHEDULE
+                        </span>
+
+                        <h3>Tasks and deadlines</h3>
+                    </div>
+
+                </div>
+
+
+                <div id="taskList" class="mt-20">
+
+                    <div class="empty-state">
+                        No tasks yet. Add your first task above.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- PROFILE -->
+
+        <section class="dashboard-section" id="profile">
+
+            <div class="dashboard-section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        YOUR PROFESSIONAL IDENTITY
+                    </span>
+
+                    <h2>My profile</h2>
+
+                </div>
+
+                <span class="section-number">05 / PROFILE</span>
+
+            </div>
+
+
+            <div class="panel">
+
+                <div class="stack">
+
+                    <div>
+                        <span class="card-title">
+                            Account type
+                        </span>
+
+                        <h3>Freelancer</h3>
+                    </div>
+
+
+                    <div class="divider"></div>
+
+
+                    <div>
+                        <span class="card-title">
+                            Full name
+                        </span>
+
+                        <h3 id="freelancerProfileName">
+                            Freelancer
+                        </h3>
+                    </div>
+
+
+                    <div>
+                        <span class="card-title">
+                            Email address
+                        </span>
+
+                        <p id="freelancerProfileEmail">
+                            Not available
+                        </p>
+                    </div>
+
+
+                    <div>
+                        <span class="card-title">
+                            Service provided
+                        </span>
+
+                        <p id="freelancerProfileService">
+                            Not available
